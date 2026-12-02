@@ -2,6 +2,11 @@
 
 Mini projeto de Complexidade de Algoritmos. Um sistema fictício de logística integra cadastro de entregas, previsão de prioridade, exploração da rede e comparação de ordenações.
 
+## Documentação
+
+- [Relatório técnico (PDF)](docs/relatorio-tecnico-logistica.pdf) — metodologia, implementação, experimentos e análise de complexidade.
+- [Guia de apresentação (PDF)](docs/guia-apresentacao-logistica.pdf) — como usar o sistema, estudar o código e apresentar em três partes.
+
 ## Executar
 
 Requer Python 3.12 ou posterior. Na pasta do projeto:
