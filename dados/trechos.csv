@@ -1,0 +1,17 @@
+origem,destino,minutos
+Campinas,Indaiatuba,25
+Campinas,Sorocaba,95
+Campinas,Jundiaí,48
+Campinas,Americana,38
+Indaiatuba,Salto,20
+Indaiatuba,Itu,24
+Salto,Itu,16
+Salto,Porto Feliz,28
+Itu,Sorocaba,25
+Itu,Jundiaí,44
+Itu,Porto Feliz,30
+Porto Feliz,Sorocaba,36
+Jundiaí,Itatiba,25
+Itatiba,Campinas,34
+Americana,Santa Bárbara d’Oeste,22
+Santa Bárbara d’Oeste,Porto Feliz,35

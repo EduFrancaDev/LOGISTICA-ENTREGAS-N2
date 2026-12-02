@@ -1,0 +1,61 @@
+id,origem,destino,peso_kg,prazo_horas,tipo_carga,prioridade
+ENT001,Sorocaba,Itu,35.9,18,Caixas,Normal
+ENT002,Salto,Itatiba,10.4,72,Documentos,Normal
+ENT003,Sorocaba,Americana,1.4,72,Caixas,Normal
+ENT004,Porto Feliz,Itu,10.8,48,Eletrônicos,Normal
+ENT005,Itu,Salto,4.5,36,Caixas,Normal
+ENT006,Americana,Porto Feliz,2.0,24,Eletrônicos,Normal
+ENT007,Itu,Porto Feliz,16.6,8,Documentos,Alta
+ENT008,Porto Feliz,Sorocaba,32.3,96,Documentos,Normal
+ENT009,Porto Feliz,Salto,23.0,48,Perecíveis,Normal
+ENT010,Itatiba,Santa Bárbara d’Oeste,30.9,18,Caixas,Normal
+ENT011,Itatiba,Sorocaba,6.6,72,Documentos,Normal
+ENT012,Sorocaba,Porto Feliz,10.8,96,Documentos,Normal
+ENT013,Americana,Itatiba,17.9,48,Documentos,Normal
+ENT014,Americana,Campinas,26.6,12,Caixas,Alta
+ENT015,Porto Feliz,Itatiba,36.9,36,Documentos,Normal
+ENT016,Porto Feliz,Santa Bárbara d’Oeste,22.8,48,Documentos,Normal
+ENT017,Americana,Itu,18.1,8,Documentos,Alta
+ENT018,Itatiba,Americana,38.7,12,Documentos,Alta
+ENT019,Porto Feliz,Sorocaba,15.4,72,Perecíveis,Normal
+ENT020,Salto,Indaiatuba,4.6,4,Documentos,Alta
+ENT021,Itatiba,Sorocaba,5.7,18,Eletrônicos,Alta
+ENT022,Itatiba,Americana,1.2,12,Perecíveis,Alta
+ENT023,Santa Bárbara d’Oeste,Porto Feliz,9.7,96,Eletrônicos,Normal
+ENT024,Santa Bárbara d’Oeste,Itatiba,17.3,8,Perecíveis,Alta
+ENT025,Indaiatuba,Americana,32.5,48,Documentos,Normal
+ENT026,Jundiaí,Salto,16.2,8,Caixas,Normal
+ENT027,Itu,Santa Bárbara d’Oeste,20.9,4,Caixas,Alta
+ENT028,Americana,Porto Feliz,20.4,8,Perecíveis,Alta
+ENT029,Santa Bárbara d’Oeste,Indaiatuba,9.1,96,Eletrônicos,Normal
+ENT030,Porto Feliz,Jundiaí,16.6,96,Caixas,Normal
+ENT031,Indaiatuba,Campinas,34.9,72,Caixas,Normal
+ENT032,Porto Feliz,Campinas,9.5,96,Eletrônicos,Normal
+ENT033,Indaiatuba,Santa Bárbara d’Oeste,11.6,48,Eletrônicos,Normal
+ENT034,Sorocaba,Salto,14.4,12,Perecíveis,Alta
+ENT035,Porto Feliz,Salto,7.9,72,Perecíveis,Normal
+ENT036,Porto Feliz,Sorocaba,34.1,8,Perecíveis,Alta
+ENT037,Sorocaba,Porto Feliz,22.3,48,Perecíveis,Normal
+ENT038,Indaiatuba,Campinas,14.7,12,Perecíveis,Alta
+ENT039,Itatiba,Jundiaí,22.7,24,Caixas,Normal
+ENT040,Jundiaí,Americana,6.2,96,Perecíveis,Normal
+ENT041,Sorocaba,Salto,27.7,8,Eletrônicos,Alta
+ENT042,Indaiatuba,Sorocaba,23.9,24,Perecíveis,Normal
+ENT043,Itu,Indaiatuba,3.5,24,Perecíveis,Alta
+ENT044,Americana,Salto,4.8,4,Caixas,Normal
+ENT045,Sorocaba,Santa Bárbara d’Oeste,31.4,36,Perecíveis,Alta
+ENT046,Santa Bárbara d’Oeste,Campinas,24.7,36,Documentos,Normal
+ENT047,Salto,Sorocaba,27.6,96,Perecíveis,Normal
+ENT048,Salto,Americana,29.7,4,Perecíveis,Alta
+ENT049,Campinas,Americana,29.4,24,Perecíveis,Alta
+ENT050,Sorocaba,Americana,23.8,36,Documentos,Alta
+ENT051,Itu,Jundiaí,7.3,8,Caixas,Alta
+ENT052,Campinas,Indaiatuba,2.1,24,Perecíveis,Alta
+ENT053,Itu,Salto,10.3,48,Documentos,Normal
+ENT054,Jundiaí,Indaiatuba,2.1,96,Eletrônicos,Normal
+ENT055,Itatiba,Santa Bárbara d’Oeste,31.7,24,Documentos,Normal
+ENT056,Campinas,Americana,11.3,48,Documentos,Normal
+ENT057,Santa Bárbara d’Oeste,Sorocaba,2.5,96,Eletrônicos,Normal
+ENT058,Itatiba,Americana,30.4,96,Perecíveis,Normal
+ENT059,Campinas,Jundiaí,38.8,4,Documentos,Alta
+ENT060,Indaiatuba,Salto,22.9,18,Perecíveis,Alta
