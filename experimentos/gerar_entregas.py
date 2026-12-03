@@ -3,7 +3,7 @@
 import argparse
 from random import Random
 
-from armazenamento import Entrega, TIPOS_CARGA, _gravar_entregas, carregar_trechos
+from armazenamento import Entrega, TIPOS_CARGA_LEGADOS, _gravar_entregas, carregar_trechos
 
 
 def gerar_entregas(quantidade: int = 60, semente: int = 2026) -> list[Entrega]:
@@ -14,7 +14,7 @@ def gerar_entregas(quantidade: int = 60, semente: int = 2026) -> list[Entrega]:
     entregas = []
     for numero in range(1, quantidade + 1):
         origem, destino = rng.sample(localidades, 2)
-        tipo = rng.choice(TIPOS_CARGA)
+        tipo = rng.choice(TIPOS_CARGA_LEGADOS)
         prazo = rng.choice([4, 8, 12, 18, 24, 36, 48, 72, 96])
         peso = round(rng.uniform(1, 40), 1)
         prioritaria = prazo <= 12 or (tipo == "Perecíveis" and prazo <= 36)
@@ -31,10 +31,10 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--quantidade", type=int, default=60)
     cli.add_argument("--semente", type=int, default=2026)
-    cli.add_argument("--substituir", action="store_true", help="Substitui o CSV de entregas.")
+    cli.add_argument("--substituir", action="store_true", help="Substitui apenas o cadastro local por pedidos simulados.")
     args = cli.parse_args()
     if not args.substituir:
-        cli.error("Use --substituir para gravar uma nova base e substituir as entregas atuais.")
+        cli.error("Use --substituir para gravar uma nova base e substituir o cadastro local.")
     if args.quantidade < 50:
         cli.error("Escolha pelo menos 50 registros.")
     _gravar_entregas(gerar_entregas(args.quantidade, args.semente))

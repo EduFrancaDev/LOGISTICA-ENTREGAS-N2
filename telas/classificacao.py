@@ -3,7 +3,7 @@
 import streamlit as st
 
 from algoritmos.id3 import classificar, representar_arvore, separar_treino_teste, treinar_id3
-from armazenamento import Entrega, TIPOS_CARGA
+from armazenamento import Entrega, PRAZO_MAXIMO_HORAS, TIPOS_CARGA
 
 
 def renderizar(entregas: list[Entrega]) -> None:
@@ -11,7 +11,7 @@ def renderizar(entregas: list[Entrega]) -> None:
         st.info("Cadastre entregas com prioridade registrada para treinar a árvore.")
         return
 
-    registros = [(entrega.atributos_classificacao(), entrega.prioridade) for entrega in entregas]
+    registros = [({"Código": entrega.id, **entrega.atributos_classificacao()}, entrega.prioridade) for entrega in entregas]
     treino, teste = separar_treino_teste(registros)
     arvore = treinar_id3(treino, ("Prazo", "Carga", "Peso"))
     validacao = [
@@ -19,14 +19,17 @@ def renderizar(entregas: list[Entrega]) -> None:
         for dados, classe in teste
     ]
     acertos = sum(linha["Registrada"] == linha["Prevista"] for linha in validacao)
+    atrasos = [linha for linha in validacao if linha["Registrada"] == "Alta"]
+    atrasos_detectados = sum(linha["Prevista"] == "Alta" for linha in atrasos)
 
     simulacao, diagnostico = st.columns([1, 1.45], gap="large")
     with simulacao:
         st.subheader("Simular uma entrega")
+        st.caption("Alta sinaliza risco de atraso. Normal indica ausência desse alerta no modelo.")
         with st.form("classificar_entrega"):
-            prazo = st.number_input("Prazo (h)", min_value=1, max_value=720, value=8)
-            peso = st.number_input("Peso (kg)", min_value=0.1, max_value=200.0, value=5.0, step=0.1)
-            carga = st.selectbox("Tipo de carga", TIPOS_CARGA, index=TIPOS_CARGA.index("Perecíveis"))
+            prazo = st.number_input("Prazo (h)", min_value=1, max_value=PRAZO_MAXIMO_HORAS, value=192)
+            peso = st.number_input("Peso (kg)", min_value=0.001, max_value=200.0, value=0.425, step=0.001, format="%.3f")
+            carga = st.selectbox("Categoria do produto", TIPOS_CARGA, index=TIPOS_CARGA.index("Perfumaria"))
             enviar = st.form_submit_button("Prever prioridade", type="primary", width="stretch")
 
         if enviar:
@@ -47,7 +50,9 @@ def renderizar(entregas: list[Entrega]) -> None:
         coluna_treino.metric("Treino", len(treino))
         coluna_teste.metric("Teste", len(teste))
         coluna_acuracia.metric("Acurácia no teste", f"{acertos / len(teste):.1%}" if teste else "—")
-        st.caption("Divisão estratificada com semente 42. Os registros de teste ficam fora do treino.")
+        st.caption("Base histórica Olist. Alta representa entrega após a data prometida. Divisão estratificada com semente 42.")
+        if atrasos:
+            st.caption(f"Atrasos identificados no teste: {atrasos_detectados} de {len(atrasos)}.")
 
         st.markdown("**Entropia e ganho de informação na raiz**")
         st.write(f"Entropia do treino: **{arvore.entropia:.4f} bits**")

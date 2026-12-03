@@ -10,7 +10,12 @@ from threading import RLock
 from algoritmos.grafos import Trecho
 
 DIRETORIO_DADOS = Path(__file__).resolve().parent / "dados"
-TIPOS_CARGA = ("Caixas", "Eletrônicos", "Perecíveis", "Documentos")
+TIPOS_CARGA = (
+    "Bebês", "Utilidades domésticas", "Esporte e lazer",
+    "Móveis e decoração", "Perfumaria", "Beleza e saúde", "Outras categorias",
+)
+TIPOS_CARGA_LEGADOS = ("Caixas", "Eletrônicos", "Perecíveis", "Documentos")
+PRAZO_MAXIMO_HORAS = 1440
 PRIORIDADES = ("Normal", "Alta")
 _trava = RLock()
 
@@ -26,25 +31,28 @@ class Entrega:
     prioridade: str
 
     def atributos_classificacao(self) -> dict[str, str]:
-        if self.prazo_horas <= 12:
-            prazo = "Até 12 h"
-        elif self.prazo_horas <= 36:
-            prazo = "13 a 36 h"
+        if self.prazo_horas <= 240:
+            prazo = "Até 10 dias"
+        elif self.prazo_horas <= 360:
+            prazo = "11 a 15 dias"
         else:
-            prazo = "Acima de 36 h"
+            prazo = "Acima de 15 dias"
 
-        if self.peso_kg <= 5:
-            peso = "Até 5 kg"
-        elif self.peso_kg <= 20:
-            peso = "Acima de 5 a 20 kg"
+        if self.peso_kg <= 1:
+            peso = "Até 1 kg"
+        elif self.peso_kg <= 5:
+            peso = "Acima de 1 a 5 kg"
         else:
-            peso = "Acima de 20 kg"
+            peso = "Acima de 5 kg"
 
         return {"Prazo": prazo, "Carga": self.tipo_carga, "Peso": peso}
 
 
-def carregar_entregas() -> list[Entrega]:
-    with (DIRETORIO_DADOS / "entregas.csv").open(encoding="utf-8", newline="") as arquivo:
+def carregar_entregas(*, historico: bool = False) -> list[Entrega]:
+    """Usa o recorte original no treino e permite edição em arquivo local."""
+    cadastro = DIRETORIO_DADOS / "entregas_locais.csv"
+    caminho = cadastro if not historico and cadastro.exists() else DIRETORIO_DADOS / "entregas.csv"
+    with caminho.open(encoding="utf-8", newline="") as arquivo:
         return [
             Entrega(
                 id=linha["id"],
@@ -71,9 +79,9 @@ def salvar_entrega(entrega: Entrega) -> Entrega:
     """Inclui uma entrega sem ID ou atualiza uma entrega existente."""
     if entrega.origem == entrega.destino:
         raise ValueError("Escolha localidades diferentes para a origem e o destino.")
-    if not (0 < entrega.peso_kg <= 200) or not (1 <= entrega.prazo_horas <= 720):
-        raise ValueError("Informe um peso de até 200 kg e um prazo entre 1 e 720 horas.")
-    if entrega.tipo_carga not in TIPOS_CARGA or entrega.prioridade not in PRIORIDADES:
+    if not (0 < entrega.peso_kg <= 200) or not (1 <= entrega.prazo_horas <= PRAZO_MAXIMO_HORAS):
+        raise ValueError(f"Informe um peso de até 200 kg e um prazo entre 1 e {PRAZO_MAXIMO_HORAS} horas.")
+    if entrega.tipo_carga not in (*TIPOS_CARGA, *TIPOS_CARGA_LEGADOS) or entrega.prioridade not in PRIORIDADES:
         raise ValueError("Selecione um tipo de carga e uma prioridade válidos.")
     localidades = {local for trecho in carregar_trechos() for local in (trecho.origem, trecho.destino)}
     if entrega.origem not in localidades or entrega.destino not in localidades:
@@ -97,8 +105,9 @@ def salvar_entrega(entrega: Entrega) -> Entrega:
     return entrega
 
 
-def _gravar_entregas(entregas: list[Entrega]) -> None:
-    destino = DIRETORIO_DADOS / "entregas.csv"
+def _gravar_entregas(entregas: list[Entrega], *, destino: Path | None = None) -> None:
+    if destino is None:
+        destino = DIRETORIO_DADOS / "entregas_locais.csv"
     with NamedTemporaryFile(
         mode="w", encoding="utf-8", newline="", dir=destino.parent, delete=False
     ) as arquivo:

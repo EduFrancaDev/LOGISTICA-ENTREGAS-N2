@@ -40,7 +40,7 @@ aba_entregas, aba_classificacao, aba_rotas, aba_experimentos = st.tabs(
 with aba_entregas:
     entregas.renderizar(registros, localidades)
 with aba_classificacao:
-    classificacao.renderizar(registros)
+    classificacao.renderizar(carregar_entregas(historico=True))
 with aba_rotas:
     rotas.renderizar(trechos)
 with aba_experimentos:

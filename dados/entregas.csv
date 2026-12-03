@@ -1,61 +1,143 @@
 id,origem,destino,peso_kg,prazo_horas,tipo_carga,prioridade
-ENT001,Sorocaba,Itu,35.9,18,Caixas,Normal
-ENT002,Salto,Itatiba,10.4,72,Documentos,Normal
-ENT003,Sorocaba,Americana,1.4,72,Caixas,Normal
-ENT004,Porto Feliz,Itu,10.8,48,Eletrônicos,Normal
-ENT005,Itu,Salto,4.5,36,Caixas,Normal
-ENT006,Americana,Porto Feliz,2.0,24,Eletrônicos,Normal
-ENT007,Itu,Porto Feliz,16.6,8,Documentos,Alta
-ENT008,Porto Feliz,Sorocaba,32.3,96,Documentos,Normal
-ENT009,Porto Feliz,Salto,23.0,48,Perecíveis,Normal
-ENT010,Itatiba,Santa Bárbara d’Oeste,30.9,18,Caixas,Normal
-ENT011,Itatiba,Sorocaba,6.6,72,Documentos,Normal
-ENT012,Sorocaba,Porto Feliz,10.8,96,Documentos,Normal
-ENT013,Americana,Itatiba,17.9,48,Documentos,Normal
-ENT014,Americana,Campinas,26.6,12,Caixas,Alta
-ENT015,Porto Feliz,Itatiba,36.9,36,Documentos,Normal
-ENT016,Porto Feliz,Santa Bárbara d’Oeste,22.8,48,Documentos,Normal
-ENT017,Americana,Itu,18.1,8,Documentos,Alta
-ENT018,Itatiba,Americana,38.7,12,Documentos,Alta
-ENT019,Porto Feliz,Sorocaba,15.4,72,Perecíveis,Normal
-ENT020,Salto,Indaiatuba,4.6,4,Documentos,Alta
-ENT021,Itatiba,Sorocaba,5.7,18,Eletrônicos,Alta
-ENT022,Itatiba,Americana,1.2,12,Perecíveis,Alta
-ENT023,Santa Bárbara d’Oeste,Porto Feliz,9.7,96,Eletrônicos,Normal
-ENT024,Santa Bárbara d’Oeste,Itatiba,17.3,8,Perecíveis,Alta
-ENT025,Indaiatuba,Americana,32.5,48,Documentos,Normal
-ENT026,Jundiaí,Salto,16.2,8,Caixas,Normal
-ENT027,Itu,Santa Bárbara d’Oeste,20.9,4,Caixas,Alta
-ENT028,Americana,Porto Feliz,20.4,8,Perecíveis,Alta
-ENT029,Santa Bárbara d’Oeste,Indaiatuba,9.1,96,Eletrônicos,Normal
-ENT030,Porto Feliz,Jundiaí,16.6,96,Caixas,Normal
-ENT031,Indaiatuba,Campinas,34.9,72,Caixas,Normal
-ENT032,Porto Feliz,Campinas,9.5,96,Eletrônicos,Normal
-ENT033,Indaiatuba,Santa Bárbara d’Oeste,11.6,48,Eletrônicos,Normal
-ENT034,Sorocaba,Salto,14.4,12,Perecíveis,Alta
-ENT035,Porto Feliz,Salto,7.9,72,Perecíveis,Normal
-ENT036,Porto Feliz,Sorocaba,34.1,8,Perecíveis,Alta
-ENT037,Sorocaba,Porto Feliz,22.3,48,Perecíveis,Normal
-ENT038,Indaiatuba,Campinas,14.7,12,Perecíveis,Alta
-ENT039,Itatiba,Jundiaí,22.7,24,Caixas,Normal
-ENT040,Jundiaí,Americana,6.2,96,Perecíveis,Normal
-ENT041,Sorocaba,Salto,27.7,8,Eletrônicos,Alta
-ENT042,Indaiatuba,Sorocaba,23.9,24,Perecíveis,Normal
-ENT043,Itu,Indaiatuba,3.5,24,Perecíveis,Alta
-ENT044,Americana,Salto,4.8,4,Caixas,Normal
-ENT045,Sorocaba,Santa Bárbara d’Oeste,31.4,36,Perecíveis,Alta
-ENT046,Santa Bárbara d’Oeste,Campinas,24.7,36,Documentos,Normal
-ENT047,Salto,Sorocaba,27.6,96,Perecíveis,Normal
-ENT048,Salto,Americana,29.7,4,Perecíveis,Alta
-ENT049,Campinas,Americana,29.4,24,Perecíveis,Alta
-ENT050,Sorocaba,Americana,23.8,36,Documentos,Alta
-ENT051,Itu,Jundiaí,7.3,8,Caixas,Alta
-ENT052,Campinas,Indaiatuba,2.1,24,Perecíveis,Alta
-ENT053,Itu,Salto,10.3,48,Documentos,Normal
-ENT054,Jundiaí,Indaiatuba,2.1,96,Eletrônicos,Normal
-ENT055,Itatiba,Santa Bárbara d’Oeste,31.7,24,Documentos,Normal
-ENT056,Campinas,Americana,11.3,48,Documentos,Normal
-ENT057,Santa Bárbara d’Oeste,Sorocaba,2.5,96,Eletrônicos,Normal
-ENT058,Itatiba,Americana,30.4,96,Perecíveis,Normal
-ENT059,Campinas,Jundiaí,38.8,4,Documentos,Alta
-ENT060,Indaiatuba,Salto,22.9,18,Perecíveis,Alta
+ENT001,Campinas,Santa Bárbara d’Oeste,0.425,192,Perfumaria,Normal
+ENT002,Santa Bárbara d’Oeste,Sorocaba,0.525,360,Esporte e lazer,Normal
+ENT003,Santa Bárbara d’Oeste,Jundiaí,0.4,432,Móveis e decoração,Normal
+ENT004,Santa Bárbara d’Oeste,Sorocaba,0.4,360,Móveis e decoração,Normal
+ENT005,Indaiatuba,Itu,2.804,240,Bebês,Normal
+ENT006,Salto,Jundiaí,1.7,360,Outras categorias,Normal
+ENT007,Salto,Indaiatuba,1.05,144,Outras categorias,Normal
+ENT008,Indaiatuba,Santa Bárbara d’Oeste,1.11,264,Beleza e saúde,Normal
+ENT009,Sorocaba,Campinas,0.4,384,Outras categorias,Normal
+ENT010,Santa Bárbara d’Oeste,Campinas,2.15,312,Outras categorias,Normal
+ENT011,Salto,Jundiaí,0.65,312,Perfumaria,Normal
+ENT012,Salto,Indaiatuba,1.25,408,Outras categorias,Normal
+ENT013,Jundiaí,Campinas,0.6,240,Móveis e decoração,Normal
+ENT014,Salto,Jundiaí,1.3,408,Outras categorias,Normal
+ENT015,Santa Bárbara d’Oeste,Campinas,12.467,288,Bebês,Normal
+ENT016,Salto,Sorocaba,0.35,312,Utilidades domésticas,Normal
+ENT017,Salto,Santa Bárbara d’Oeste,1.3,312,Outras categorias,Normal
+ENT018,Salto,Jundiaí,1.6,576,Beleza e saúde,Normal
+ENT019,Santa Bárbara d’Oeste,Sorocaba,1.5,456,Outras categorias,Normal
+ENT020,Santa Bárbara d’Oeste,Jundiaí,0.367,312,Esporte e lazer,Normal
+ENT021,Indaiatuba,Campinas,1.11,336,Beleza e saúde,Normal
+ENT022,Salto,Campinas,0.5,648,Outras categorias,Normal
+ENT023,Santa Bárbara d’Oeste,Campinas,0.4,288,Móveis e decoração,Normal
+ENT024,Santa Bárbara d’Oeste,Americana,22.35,312,Outras categorias,Normal
+ENT025,Salto,Sorocaba,1.7,528,Perfumaria,Normal
+ENT026,Campinas,Indaiatuba,0.7,408,Móveis e decoração,Normal
+ENT027,Salto,Campinas,0.9,624,Móveis e decoração,Normal
+ENT028,Sorocaba,Campinas,0.267,264,Esporte e lazer,Alta
+ENT029,Campinas,Sorocaba,0.363,408,Outras categorias,Normal
+ENT030,Indaiatuba,Campinas,0.6,336,Móveis e decoração,Normal
+ENT031,Santa Bárbara d’Oeste,Campinas,17.55,288,Outras categorias,Normal
+ENT032,Campinas,Sorocaba,0.1,432,Outras categorias,Normal
+ENT033,Campinas,Sorocaba,0.514,432,Perfumaria,Normal
+ENT034,Itatiba,Sorocaba,3.3,288,Bebês,Normal
+ENT035,Campinas,Indaiatuba,0.367,432,Perfumaria,Normal
+ENT036,Indaiatuba,Sorocaba,1.11,360,Beleza e saúde,Normal
+ENT037,Salto,Campinas,1.85,624,Utilidades domésticas,Normal
+ENT038,Itatiba,Indaiatuba,0.15,432,Bebês,Normal
+ENT039,Salto,Campinas,1.25,264,Outras categorias,Normal
+ENT040,Santa Bárbara d’Oeste,Salto,16.1,312,Outras categorias,Normal
+ENT041,Salto,Jundiaí,1.3,600,Outras categorias,Normal
+ENT042,Indaiatuba,Sorocaba,0.8,240,Outras categorias,Normal
+ENT043,Itatiba,Campinas,0.2,384,Bebês,Normal
+ENT044,Salto,Jundiaí,1.6,336,Beleza e saúde,Normal
+ENT045,Indaiatuba,Jundiaí,0.975,312,Móveis e decoração,Normal
+ENT046,Itatiba,Campinas,14.95,312,Bebês,Normal
+ENT047,Itatiba,Jundiaí,14.95,240,Bebês,Alta
+ENT048,Jundiaí,Campinas,7.0,432,Utilidades domésticas,Normal
+ENT049,Campinas,Americana,0.15,96,Outras categorias,Normal
+ENT050,Salto,Americana,1.3,432,Outras categorias,Normal
+ENT051,Salto,Campinas,2.05,408,Beleza e saúde,Normal
+ENT052,Campinas,Jundiaí,1.25,192,Outras categorias,Normal
+ENT053,Itatiba,Sorocaba,3.2,408,Bebês,Normal
+ENT054,Salto,Campinas,1.8,624,Esporte e lazer,Normal
+ENT055,Indaiatuba,Itu,2.85,408,Esporte e lazer,Normal
+ENT056,Itatiba,Campinas,6.6,408,Bebês,Normal
+ENT057,Salto,Americana,0.35,312,Utilidades domésticas,Normal
+ENT058,Salto,Campinas,8.75,384,Outras categorias,Alta
+ENT059,Jundiaí,Sorocaba,7.0,480,Utilidades domésticas,Normal
+ENT060,Sorocaba,Jundiaí,1.017,168,Outras categorias,Normal
+ENT061,Campinas,Indaiatuba,0.363,456,Outras categorias,Normal
+ENT062,Itatiba,Campinas,0.5,336,Outras categorias,Normal
+ENT063,Salto,Indaiatuba,0.25,360,Outras categorias,Normal
+ENT064,Campinas,Sorocaba,0.481,624,Perfumaria,Normal
+ENT065,Itatiba,Jundiaí,17.55,648,Bebês,Normal
+ENT066,Santa Bárbara d’Oeste,Indaiatuba,13.1,480,Bebês,Normal
+ENT067,Jundiaí,Indaiatuba,7.0,312,Utilidades domésticas,Normal
+ENT068,Itatiba,Sorocaba,7.05,480,Esporte e lazer,Normal
+ENT069,Salto,Sorocaba,0.2,624,Utilidades domésticas,Normal
+ENT070,Salto,Campinas,1.25,192,Outras categorias,Normal
+ENT071,Salto,Campinas,5.7,360,Beleza e saúde,Normal
+ENT072,Sorocaba,Campinas,1.3,432,Móveis e decoração,Normal
+ENT073,Itatiba,Campinas,0.45,504,Bebês,Alta
+ENT074,Itatiba,Campinas,6.6,288,Bebês,Normal
+ENT075,Salto,Itu,1.3,288,Outras categorias,Normal
+ENT076,Campinas,Indaiatuba,0.54,480,Perfumaria,Normal
+ENT077,Itatiba,Sorocaba,2.95,384,Outras categorias,Normal
+ENT078,Santa Bárbara d’Oeste,Itu,16.1,264,Outras categorias,Normal
+ENT079,Itatiba,Sorocaba,13.575,312,Bebês,Normal
+ENT080,Campinas,Indaiatuba,0.325,408,Perfumaria,Normal
+ENT081,Salto,Itu,1.7,336,Outras categorias,Alta
+ENT082,Sorocaba,Itu,0.188,240,Bebês,Normal
+ENT083,Itatiba,Jundiaí,14.95,744,Bebês,Normal
+ENT084,Jundiaí,Campinas,7.0,336,Utilidades domésticas,Normal
+ENT085,Sorocaba,Campinas,0.247,312,Outras categorias,Alta
+ENT086,Sorocaba,Santa Bárbara d’Oeste,1.3,360,Móveis e decoração,Normal
+ENT087,Campinas,Americana,0.15,288,Outras categorias,Normal
+ENT088,Sorocaba,Jundiaí,0.562,648,Esporte e lazer,Normal
+ENT089,Campinas,Jundiaí,0.8,336,Outras categorias,Normal
+ENT090,Itatiba,Jundiaí,15.8,384,Outras categorias,Normal
+ENT091,Campinas,Salto,0.54,384,Perfumaria,Normal
+ENT092,Santa Bárbara d’Oeste,Itatiba,0.5,336,Esporte e lazer,Normal
+ENT093,Santa Bárbara d’Oeste,Campinas,2.15,312,Outras categorias,Normal
+ENT094,Jundiaí,Campinas,7.0,312,Utilidades domésticas,Normal
+ENT095,Jundiaí,Campinas,7.0,432,Utilidades domésticas,Normal
+ENT096,Salto,Jundiaí,1.2,312,Outras categorias,Normal
+ENT097,Campinas,Americana,0.95,360,Outras categorias,Normal
+ENT098,Itatiba,Sorocaba,6.6,288,Bebês,Normal
+ENT099,Sorocaba,Campinas,3.35,528,Esporte e lazer,Normal
+ENT100,Indaiatuba,Itu,1.11,312,Beleza e saúde,Normal
+ENT101,Santa Bárbara d’Oeste,Campinas,0.975,312,Outras categorias,Normal
+ENT102,Salto,Sorocaba,0.65,264,Beleza e saúde,Normal
+ENT103,Salto,Indaiatuba,1.05,360,Outras categorias,Normal
+ENT104,Indaiatuba,Jundiaí,21.467,672,Bebês,Normal
+ENT105,Salto,Campinas,0.45,192,Utilidades domésticas,Alta
+ENT106,Sorocaba,Itu,6.5,120,Outras categorias,Normal
+ENT107,Santa Bárbara d’Oeste,Campinas,0.588,384,Esporte e lazer,Normal
+ENT108,Santa Bárbara d’Oeste,Indaiatuba,17.55,576,Outras categorias,Normal
+ENT109,Jundiaí,Sorocaba,7.0,336,Utilidades domésticas,Normal
+ENT110,Jundiaí,Campinas,0.488,168,Beleza e saúde,Normal
+ENT111,Campinas,Jundiaí,0.7,360,Móveis e decoração,Normal
+ENT112,Santa Bárbara d’Oeste,Itatiba,16.1,336,Outras categorias,Normal
+ENT113,Santa Bárbara d’Oeste,Itu,15.8,312,Bebês,Normal
+ENT114,Itatiba,Sorocaba,0.4,696,Bebês,Normal
+ENT115,Campinas,Sorocaba,0.161,432,Outras categorias,Normal
+ENT116,Jundiaí,Indaiatuba,7.0,264,Utilidades domésticas,Normal
+ENT117,Americana,Sorocaba,1.25,408,Outras categorias,Normal
+ENT118,Itatiba,Americana,2.95,360,Outras categorias,Normal
+ENT119,Santa Bárbara d’Oeste,Jundiaí,3.4,552,Esporte e lazer,Normal
+ENT120,Campinas,Sorocaba,0.7,408,Móveis e decoração,Normal
+ENT121,Americana,Campinas,0.25,576,Outras categorias,Normal
+ENT122,Salto,Campinas,0.3,336,Outras categorias,Normal
+ENT123,Salto,Indaiatuba,0.3,264,Outras categorias,Alta
+ENT124,Salto,Sorocaba,0.7,312,Outras categorias,Normal
+ENT125,Salto,Campinas,0.35,312,Utilidades domésticas,Normal
+ENT126,Itatiba,Campinas,3.05,336,Esporte e lazer,Normal
+ENT127,Indaiatuba,Campinas,0.25,744,Utilidades domésticas,Normal
+ENT128,Campinas,Indaiatuba,1.7,528,Beleza e saúde,Normal
+ENT129,Salto,Jundiaí,0.75,360,Outras categorias,Alta
+ENT130,Salto,Campinas,1.3,408,Perfumaria,Normal
+ENT131,Sorocaba,Jundiaí,0.1,240,Outras categorias,Normal
+ENT132,Americana,Campinas,1.05,288,Móveis e decoração,Normal
+ENT133,Americana,Jundiaí,1.35,360,Outras categorias,Normal
+ENT134,Campinas,Sorocaba,0.481,312,Perfumaria,Normal
+ENT135,Indaiatuba,Campinas,2.9,264,Móveis e decoração,Alta
+ENT136,Campinas,Santa Bárbara d’Oeste,0.468,264,Perfumaria,Normal
+ENT137,Campinas,Sorocaba,0.39,408,Perfumaria,Normal
+ENT138,Jundiaí,Campinas,7.0,312,Utilidades domésticas,Normal
+ENT139,Campinas,Sorocaba,0.9,312,Esporte e lazer,Normal
+ENT140,Santa Bárbara d’Oeste,Campinas,3.775,192,Esporte e lazer,Normal
+ENT141,Jundiaí,Campinas,0.35,480,Utilidades domésticas,Normal
+ENT142,Itatiba,Americana,6.6,240,Bebês,Normal

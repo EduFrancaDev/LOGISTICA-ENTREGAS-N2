@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from algoritmos.ordenacao import ALGORITMOS
-from armazenamento import Entrega, PRIORIDADES, TIPOS_CARGA, salvar_entrega
+from armazenamento import Entrega, PRAZO_MAXIMO_HORAS, PRIORIDADES, TIPOS_CARGA, salvar_entrega
 
 
 def renderizar(registros: list[Entrega], localidades: list[str]) -> None:
@@ -17,6 +17,7 @@ def renderizar(registros: list[Entrega], localidades: list[str]) -> None:
 
     with consulta:
         st.subheader("Pedidos cadastrados")
+        st.caption("[Base histórica Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) e alterações locais.")
         busca = st.text_input("Buscar por código ou localidade", placeholder="Ex. ENT001 ou Campinas")
         filtro, ordem = st.columns(2)
         prioridade = filtro.selectbox("Prioridade", ("Todas", *PRIORIDADES), key="filtro_prioridade")
@@ -31,7 +32,7 @@ def renderizar(registros: list[Entrega], localidades: list[str]) -> None:
             ALGORITMOS[metodo](filtradas, attrgetter("prazo_horas"))
 
         if filtradas:
-            st.caption(f"{len(filtradas)} de {len(registros)} entregas · base simulada")
+            st.caption(f"{len(filtradas)} de {len(registros)} entregas · consultas e cadastros locais")
             st.dataframe(
                 pd.DataFrame(
                     (
@@ -45,7 +46,7 @@ def renderizar(registros: list[Entrega], localidades: list[str]) -> None:
                 height=410,
                 column_config={
                     "Prazo (h)": st.column_config.NumberColumn(format="%d"),
-                    "Peso (kg)": st.column_config.NumberColumn(format="%.1f"),
+                    "Peso (kg)": st.column_config.NumberColumn(format="%.3f"),
                 },
             )
         else:
@@ -67,17 +68,20 @@ def renderizar(registros: list[Entrega], localidades: list[str]) -> None:
             valor = getattr(atual, campo, valor_padrao)
             return opcoes.index(valor) if valor in opcoes else 0
 
+        categorias = TIPOS_CARGA
+        if atual is not None and atual.tipo_carga not in categorias:
+            categorias = (*categorias, atual.tipo_carga)
         with st.form(f"editar_{codigo}"):
             origem = st.selectbox("Origem", localidades, index=indice(localidades, localidades[0], "origem"))
             destino = st.selectbox("Destino", localidades, index=indice(localidades, localidades[-1], "destino"))
             peso_col, prazo_col = st.columns(2)
             peso = peso_col.number_input(
-                "Peso (kg)", min_value=0.1, max_value=200.0, value=getattr(atual, "peso_kg", 5.0), step=0.1
+                "Peso (kg)", min_value=0.001, max_value=200.0, value=getattr(atual, "peso_kg", 5.0), step=0.001, format="%.3f"
             )
             prazo = prazo_col.number_input(
-                "Prazo (h)", min_value=1, max_value=720, value=getattr(atual, "prazo_horas", 24)
+                "Prazo (h)", min_value=1, max_value=PRAZO_MAXIMO_HORAS, value=getattr(atual, "prazo_horas", 24)
             )
-            carga = st.selectbox("Tipo de carga", TIPOS_CARGA, index=indice(TIPOS_CARGA, TIPOS_CARGA[0], "tipo_carga"))
+            carga = st.selectbox("Categoria do produto", categorias, index=indice(categorias, categorias[0], "tipo_carga"))
             prioridade = st.selectbox(
                 "Prioridade registrada", PRIORIDADES, index=indice(PRIORIDADES, PRIORIDADES[0], "prioridade")
             )
